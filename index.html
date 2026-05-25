@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiệm Bánh Trăng Sao | Thưởng thức vị ngon thủ công</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        html, body { /* Added to ensure full viewport height */
+            height: 100%;
+        }
+        :root {
+            --bg-creme: #FDFBF7;
+            --primary-brown: #432E23; /* Màu nâu đậm chủ đạo */
+            --accent-gold: #C9A66B;
+            --white: #FFFFFF;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg-creme);
+            color: var(--primary-brown);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+        }
+
+        /* --- HEADER SECTION --- */
+        header {
+            padding: 40px 20px;
+            text-align: center;
+            background: white;
+            border-bottom: 1px solid #F0EBE3;
+        }
+        .logo-box {
+            width: 150px; height: 150px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .logo-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        .brand-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 52px;
+            color: var(--primary-brown); /* Đã đổi về màu nâu */
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+        .brand-tagline {
+            font-size: 12px; /* Size chữ nhỏ hơn */
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent-gold);
+            font-weight: 500;
+        }
+
+        /* --- NOTICE BAR --- */
+        .notice {
+            background: #FDF1E6;
+            color: #855B32;
+            text-align: center;
+            padding: 10px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* --- MENU SECTION --- */
+        .container { max-width: 1000px; margin: 0 auto; padding: 50px 20px; }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        @media (max-width: 768px) { .menu-grid { grid-template-columns: 1fr; } }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            border: 1px solid #F9F9F9;
+        }
+        .item-img {
+            width: 120px; height: 120px;
+            flex-shrink: 0;
+            border-radius: 10px;
+            object-fit: contain;
+        }
+        .item-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+        .item-desc { font-size: 12px; color: #888; margin-bottom: 10px; }
+        .item-price { font-weight: 700; color: var(--accent-gold); font-size: 16px; margin-bottom: 10px; }
+
+        /* Quantity Controls */
+        .qty-box {
+            display: flex; align-items: center; gap: 10px;
+        }
+        .qty-btn {
+            width: 28px; height: 28px; border: 1px solid #DDD; background: none;
+            border-radius: 50%; cursor: pointer; transition: 0.2s;
+        }
+        .qty-btn:hover { background: var(--primary-brown); color: white; }
+        .add-btn {
+            background: var(--primary-brown); color: white;
+            border: none; padding: 6px 15px; border-radius: 20px;
+            font-size: 11px; cursor: pointer; text-transform: uppercase;
+        }
+
+        /* --- ORDER FORM --- */
+        .order-section {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: var(--accent-gold); }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 12px; border: 1px solid #EEE; border-radius: 8px; font-family: inherit;
+        }
+
+        /* --- CONTACTS (DÀN HÀNG DỌC) --- */
+        footer {
+            background: #F9F7F2;
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 1px solid #EEE;
+        }
+        .footer-content {
+            display: flex;
+            flex-direction: column; /* Đã chuyển sang hàng dọc */
+            align-items: center;
+            gap: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .contact-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .contact-unit i { font-size: 24px; color: var(--accent-gold); }
+        .contact-unit h4 { font-size: 14px; text-transform: uppercase; letter-spacing: 2px; }
+        .contact-unit p { font-size: 15px; color: #666; }
+
+        .qr-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border: 1px solid #EEE;
+            border-radius: 10px;
+        }
+        .qr-box img { width: 150px; height: 150px; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-box">
+            <img src="594efb6c-1287-4132-8540-657efc3654c0.jfif" alt="Logo Trăng Sao">
+        </div>
+        <h1 class="brand-title">Trăng Sao</h1>
+        <p class="brand-tagline">Tiệm bánh thủ công • Vị ngon tinh túy</p>
+    </header>
+
+    <div class="notice">
+        📌 QUÝ KHÁCH VUI LÒNG ĐẶT TRƯỚC 4-5 NGÀY ĐỂ TIỆM CHUẨN BỊ CHU ĐÁO NHẤT
+    </div>
+
+    <div class="container">
+        <div class="menu-grid" id="menu-container">
+            </div>
+
+        <div class="order-section">
+            <h2 style="font-family: 'Cormorant Garamond', serif; text-align: center; margin-bottom: 30px; font-size: 32px;">Đặt bánh online</h2>
+            <form id="orderForm">
+                <div class="form-group">
+                    <label>Tên của bạn</label>
+                    <input type="text" id="cusName" required placeholder="Nhập họ tên...">
+                </div>
+                <div class="form-group">
+                    <label>Số điện thoại (Zalo)</label>
+                    <input type="tel" id="cusPhone" required placeholder="090x xxx xxx">
+                </div>
+                <div class="form-group">
+                    <label>Ngày nhận bánh</label>
+                    <input type="date" id="deliveryDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Địa chỉ & Ghi chú</label>
+                    <textarea id="cusAddress" rows="3" placeholder="Địa chỉ giao hàng hoặc lời nhắn..."></textarea>
+                </div>
+
+                <div style="background: #F9F9F9; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                    <p style="font-size: 24px; font-family: 'Cormorant Garamond', serif; font-weight: 700; margin-top: 10px;">Đơn hàng: <span id="cart-summary">Chưa chọn món</span></p>
+                    <p style="font-size: 24px; font-family: 'Cormorant Garamond', serif; font-weight: 700; margin-top: 10px;">Tổng: <span id="total-price" style="font-size: 32px;">0đ</span></p>
+                </div>
+
+                <button type="submit" style="width: 100%; background: var(--primary-brown); color: white; border: none; padding: 15px; border-radius: 50px; font-weight: 600; cursor: pointer; font-size: 16px;">GỬI ĐƠN ĐẶT BÁNH</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="contact-unit">
+                <i class="fas fa-phone-alt"></i>
+                <h4>Contacts</h4>
+                <p>Zalo: 0375599335</p>
+            </div>
+
+            <div class="contact-unit">
+                <i class="fas fa-map-marker-alt"></i>
+                <h4>Address</h4>
+                <p>K171, Trần Thái Tông, Thanh Khê, Đà Nẵng</p>
+            </div>
+
+            <div class="contact-unit">
+                <i class="fas fa-university"></i>
+                <h4>Thông tin chuyển khoản</h4>
+                <p>Trần Thùy Trang - 105884232961</p>
+                <p>Vietinbank</p>
+                <div class="qr-box">
+                    <img src="Screenshot_25-5-2026_19917_www.canva.com.jpeg" alt="Mã QR Chuyển Khoản">
+                    <p style="font-size: 10px; margin-top: 5px; color: #AAA;">Quét mã để thanh toán</p>
+                </div>
+            </div>
+        </div>
+        <p style="margin-top: 50px; font-size: 11px; color: #BBB; letter-spacing: 1px;">© 2024 TIỆM BÁNH TRĂNG SAO</p>
+    </footer>
+
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <script>
+        const products = [
+            { id: 1, name: "NOUGATS MIX", price: 40000, desc: "Hạnh nhân, hạt điều, mơ sấy dẻo, hạt bí, dâu tây sấy giòn, xoài sấy dẻo, cacao, matcha, nho khô...", unit: "100g", img: "167746abbd4143a2b0b17aa5bb2c5599.png" },
+            { id: 2, name: "BÁNH BÔNG TUYẾT", price: 40000, desc: "Bánh quy mặn, trứng muối, Marshmallow Xylitol, hạt điều, chà bông gà, rong biển.", unit: "100g", img: "81b88465b83142ad9a161f83494487b1.png" },
+            { id: 3, name: "BÁNH NGÓI", price: 50000, desc: "Hạnh nhân cắt lát, bột hạnh nhân bùi béo.", unit: "100g", img: "3417d6a502f34ce289e8b4aa66e04a4b.png" },
+            { id: 4, name: "CHOCO HẠNH NHÂN", price: 38000, desc: "Hạnh nhân lát, bột cacao, socola 72%.", unit: "100g", img: "a8986c4f4b594af388be5e051d07f1e5.png" },
+            { id: 5, name: "BÁNH TIRAMISU", price: 70000, desc: "Hộp mềm mịn béo ngậy, dung tích tầm 500ml.", unit: "Hộp", img: "https://i.imgur.com/V7O3a6M.png" },
+            { id: 6, name: "MATCHA LATTE", price: 30000, desc: "Trà xanh nguyên chất chuẩn Nhật kết hợp sữa tươi thanh trùng.", unit: "Ly", img: "0b470dce-30b0-4ccf-b592-89e858237237.jfif" }
+        ];
+
+        let cart = {};
+
+        function renderMenu() {
+            const container = document.getElementById('menu-container');
+            products.forEach(p => {
+                let priceDisplay = `${p.price.toLocaleString()}đ / ${p.unit}`;
+                container.innerHTML += `
+                    <div class="menu-item">
+                        <img src="${
+                  p.img
+                }" class="item-img" alt="${
+                  p.name
+                }">
+                        <div class="item-info">
+                            <h3>${p.name}</h3>
+                            <p class="item-desc">${p.desc}</p>
+                            <p class="item-price">${priceDisplay}</p>
+                            <div class="qty-box">
+                                <button class="qty-btn" onclick="updateQty(${p.id}, -1)">-</button>
+                                <span style="font-weight:600" id="qty-${p.id}">0</span>
+                                <button class="qty-btn" onclick="updateQty(${p.id}, 1)">+</button>
+                                <button class="add-btn">Add to cart</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function updateQty(id, change) {
+            let currentQty = cart[id] || 0;
+            let newQty = Math.max(0, currentQty + change);
+            cart[id] = newQty;
+            document.getElementById(`qty-${id}`).innerText = cart[id];
+            updateTotal();
+        }
+
+        function updateTotal() {
+            let total = 0;
+            let summary = [];
+            for (let id in cart) {
+                if (cart[id] > 0) {
+                    const p = products.find(prod => prod.id == id);
+                    total += p.price * cart[id];
+                    let unitSummary;
+                    if (p.unit === '100g') {
+                        let quantityInGrams = cart[id] * 100;
+                        if (quantityInGrams >= 1000) {
+                            let kilograms = Math.floor(quantityInGrams / 1000);
+                            let remainingGrams = quantityInGrams % 1000;
+                            if (remainingGrams === 0) {
+                                unitSummary = `${kilograms} kg`;
+                            } else {
+                                unitSummary = `${kilograms}kg ${remainingGrams}g`;
+                            }
+                        } else {
+                            unitSummary = `${quantityInGrams} g`;
+                        }
+                    } else {
+                        unitSummary = `${cart[id]} ${p.unit}`;
+                    }
+                    summary.push(`${p.name} (${unitSummary})`);
+                }
+            }
+            document.getElementById('total-price').innerText = total.toLocaleString() + "đ";
+            document.getElementById('cart-summary').innerText = summary.length > 0 ? summary.join(", ") : "Chưa chọn món";
+        }
+
+        // Set date
+        const d = new Date(); d.setDate(d.getDate() + 4);
+        document.getElementById('deliveryDate').value = d.toISOString().split('T')[0];
+
+        renderMenu();
+    </script>
+</body>
+</html>
